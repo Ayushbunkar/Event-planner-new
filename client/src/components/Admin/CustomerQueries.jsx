@@ -1,7 +1,7 @@
 import React from "react";
 import { useState } from "react";
 import { useEffect } from "react";
-import api from "../../config/api";
+import api from "../../config/Api";
 import toast from "react-hot-toast";
 import {
   FaEye,
