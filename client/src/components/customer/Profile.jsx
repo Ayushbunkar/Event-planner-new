@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { CiEdit } from "react-icons/ci";
 import { toast } from "react-hot-toast";
 import ProfileEditModal from "./ProfileEditModal";
-import api from "../../config/api";
+import api from "../../config/Api";
 import AccountDeactivateModal from "./AccountDeactivateModal";
 
 const Profile = () => {
