@@ -8,7 +8,7 @@ import {
   FaCommentDots,
   FaSignOutAlt,
 } from "react-icons/fa";
-import api from "../../config/api";
+import api from "../../config/Api";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 

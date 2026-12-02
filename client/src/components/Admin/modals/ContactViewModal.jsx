@@ -9,7 +9,7 @@ import {
   FaEdit,
 } from "react-icons/fa";
 import { IoMdCloseCircle } from "react-icons/io";
-import api from "../../../config/api.jsx";
+import api from "../../../config/Api.jsx";
 import toast from "react-hot-toast";
 
 const ContactViewModal = ({ isOpen, onClose, Query }) => {
