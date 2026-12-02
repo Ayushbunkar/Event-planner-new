@@ -62,8 +62,15 @@ app.use((req, res, next) => {
   next();
 });
 
-// Connect to MongoDB ds
-connectDB();
+// Ensure MongoDB is connected on every serverless cold start
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
 // Middleware
 app.use(cors({
