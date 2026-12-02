@@ -19,7 +19,9 @@ const RealtimeChatBox = ({ threadType, threadId, title = "Live Chat" }) => {
       })
       .catch(() => {});
 
-    const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:4500";
+    const baseUrl =
+      import.meta.env.VITE_API_URL ??
+      (import.meta.env.PROD ? "" : "http://localhost:4500");
     const es = new EventSource(`${baseUrl}/api/chat/${threadType}/${threadId}/stream`);
     es.onmessage = (evt) => {
       try {

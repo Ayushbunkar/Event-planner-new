@@ -69,7 +69,12 @@ connectDB();
 app.use(cors({
   origin: (origin, callback) => {
     const allowedOrigin = process.env.CLIENT_ORIGIN;
-    if (!origin || /^http:\/\/localhost:\d+$/.test(origin) || (allowedOrigin && origin === allowedOrigin)) {
+    if (
+      !origin ||
+      /^http:\/\/localhost:\d+$/.test(origin) ||
+      /^https:\/\/.*\.vercel\.app$/.test(origin) ||
+      (allowedOrigin && origin === allowedOrigin)
+    ) {
       return callback(null, true);
     }
     return callback(new Error("Not allowed by CORS"));
@@ -110,11 +115,15 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Server start
+// Server start (skipped on Vercel serverless runtime)
 const PORT = process.env.PORT || 4500;
-app.listen(PORT, () => {
-  console.log(`🚀 Server running at http://localhost:${PORT}`);
-  if (process.env.NODE_ENV !== "test") {
-    startReminderScheduler();
-  }
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running at http://localhost:${PORT}`);
+    if (process.env.NODE_ENV !== "test") {
+      startReminderScheduler();
+    }
+  });
+}
+
+export default app;
