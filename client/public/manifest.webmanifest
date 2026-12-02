@@ -1,0 +1,15 @@
+{
+  "name": "UtsavSetu — Indian Event Planning & Marketplace",
+  "short_name": "UtsavSetu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "/vite.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

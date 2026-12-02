@@ -13,9 +13,52 @@ const userSchema = mongoose.Schema(
     },
     role: {
       type: String,
-      enum: ["Admin", "User","N/A"],
-      default: "User",
+      enum: [
+        "Customer",
+        "User",
+        "IndividualWorker",
+        "Vendor",
+        "VendorManager",
+        "VendorStaff",
+        "EventManager",
+        "Operations",
+        "FieldCoordinator",
+        "Finance",
+        "Support",
+        "Admin",
+        "SuperAdmin",
+        "N/A",
+      ],
+      default: "Customer",
       required: true,
+    },
+    permissions: {
+      type: [String],
+      default: [],
+    },
+    preferredLanguage: {
+      type: String,
+      enum: ["en", "hi"],
+      default: "en",
+    },
+    savedVendors: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Vendor",
+      },
+    ],
+    vendorId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Vendor",
+      default: null,
+    },
+    expoPushTokens: {
+      type: [String],
+      default: [],
+    },
+    isActive: {
+      type: Boolean,
+      default: true,
     },
     password: {
       type: String,

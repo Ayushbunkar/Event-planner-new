@@ -1,34 +1,60 @@
-// AuthContext.jsx
 import React, { createContext, useContext, useEffect, useState } from "react";
-import api from "../config/api"; // Axios instance
+import api from "../config/Api";
 import { toast } from "react-hot-toast";
-//b nb
+
 const AuthContext = createContext();
-//vbjnxdf
+
+export const getDashboardPathForRole = (role) => {
+  switch (role) {
+    case "Admin":
+    case "SuperAdmin":
+      return "/adminpanel";
+    case "Vendor":
+    case "VendorManager":
+    case "VendorStaff":
+      return "/vendor-dashboard";
+    case "IndividualWorker":
+      return "/worker-dashboard";
+    case "EventManager":
+      return "/manager-dashboard";
+    case "Operations":
+    case "FieldCoordinator":
+    case "Support":
+      return "/operations-dashboard";
+    case "Finance":
+      return "/finance-dashboard";
+    default:
+      return "/dashboard";
+  }
+};
+
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [isLogin, setIsLogin] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  const syncRoleFlags = (userData) => {
+    setUser(userData);
+    setIsLogin(Boolean(userData));
+    setIsAdmin(["Admin", "SuperAdmin"].includes(userData?.role));
+  };
 
   const fetchProfile = async () => {
     try {
       const token = localStorage.getItem("token");
-      if (!token) return;
+      if (!token) {
+        setLoading(false);
+        return;
+      }
 
-      const res = await api.get("/user/profile", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      const userData = res.data.data;
-      setUser(userData);
-      setIsLogin(true);
-      setIsAdmin(userData.role === "admin");
-    } catch (err) {
-      toast.error("Session expired or invalid profile data");
+      const res = await api.get("/user/profile");
+      syncRoleFlags(res.data.data);
+    } catch {
       localStorage.removeItem("token");
-      setIsLogin(false);
+      syncRoleFlags(null);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -37,22 +63,33 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = (userData, token) => {
-    localStorage.setItem("token", token);
-    setUser(userData);
-    setIsLogin(true);
-    setIsAdmin(userData.role === "admin");
+    if (token) localStorage.setItem("token", token);
+    syncRoleFlags(userData);
   };
 
-  const logout = () => {
+  const logout = async () => {
+    try {
+      await api.post("/auth/logout");
+    } catch {
+      // ignore
+    }
     localStorage.removeItem("token");
-    setUser(null);
-    setIsLogin(false);
-    setIsAdmin(false);
+    syncRoleFlags(null);
+    toast.success("Logged out");
   };
 
   return (
     <AuthContext.Provider
-      value={{ user, isLogin, isAdmin, login, logout, fetchProfile }}
+      value={{
+        user,
+        isLogin,
+        isAdmin,
+        loading,
+        login,
+        logout,
+        fetchProfile,
+        dashboardPath: getDashboardPathForRole(user?.role),
+      }}
     >
       {children}
     </AuthContext.Provider>

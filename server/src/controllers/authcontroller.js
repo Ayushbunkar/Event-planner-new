@@ -30,7 +30,15 @@ export const RegisterUser = async (req, res, next) => {
       photo: profilePic,
     });
 
-    res.status(201).json({ message: "Registration successful" });
+    const token = genToken(newUser._id, res);
+    const safeUser = newUser.toObject();
+    delete safeUser.password;
+
+    res.status(201).json({
+      message: "Registration successful",
+      user: safeUser,
+      token,
+    });
   } catch (error) {
     next(error);
   }
@@ -73,7 +81,7 @@ export const LoginUser = async (req, res, next) => {
 };
 
 export const LogoutUser = (req, res) => {
-  res.clearCookie("token").status(200).json({ message: "Logged out successfully" });
+  res.clearCookie("IDCard").clearCookie("token").status(200).json({ message: "Logged out successfully" });
 };
 
 export const UpdateUser = async (req,res,next)=>{

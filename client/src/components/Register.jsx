@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import api from "../config/api";
+import api from "../config/Api";
 import { toast } from "react-hot-toast";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";

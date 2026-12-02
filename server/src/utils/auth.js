@@ -5,11 +5,12 @@ const genToken = (userID, res) => {
     expiresIn: "1d", 
   });
 
+  const isProd = process.env.NODE_ENV === "production";
   res.cookie("IDCard", token, {
-    maxAge: 1000 * 60 * 60 * 24, 
+    maxAge: 1000 * 60 * 60 * 24,
     httpOnly: true,
-    secure: false, 
-    sameSite: "lax",
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
   });
   return token;
 };
