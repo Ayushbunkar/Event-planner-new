@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
-import api from "../config/api"; // ✅ Adjusted path for working setup
+import api from "../config/Api"; // ✅ Adjusted path for working setup
 
 const UserDashboardEdit = () => {
   const [userdata, setUserData] = useState(null);

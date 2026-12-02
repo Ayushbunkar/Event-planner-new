@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { toast } from "react-hot-toast";
-import api from "../config/api"; 
+import api from "../config/Api"; 
 import { useNavigate } from "react-router-dom";
 import dashboardNavbarBg from "../assets/cover.jpg";
 //sfg
